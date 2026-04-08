@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>App com Key</title>
+
+<style>
+body {
+  margin: 0;
+  background: #3b0000;
+  overflow: hidden;
+  font-family: Arial;
+  color: white;
+}
+
+.login {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+input {
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  margin: 10px;
+}
+
+button {
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  background: red;
+  color: white;
+  cursor: pointer;
+}
+
+.menu {
+  display: none;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0,0,0,0.7);
+  padding: 20px;
+  border-radius: 15px;
+}
+
+.btn {
+  display: block;
+  margin: 10px;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  color: white;
+  background: red;
+}
+
+.btn.active {
+  background: green;
+}
+
+.snowflake {
+  position: absolute;
+  top: -10px;
+  color: white;
+  font-size: 10px;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to { transform: translateY(100vh); }
+}
+</style>
+
+</head>
+<body>
+
+<div class="login" id="login">
+  <h2>Digite a Key</h2>
+  <input type="text" id="keyInput" placeholder="Digite aqui...">
+  <br>
+  <button onclick="checkKey()">Entrar</button>
+</div>
+
+<div class="menu" id="menu">
+  <button class="btn" onclick="toggle(this)">OTIMIZAR JOGO</button>
+  <button class="btn" onclick="toggle(this)">+60 FPS</button>
+  <button class="btn" onclick="toggle(this)">AIMBOT</button>
+  <button class="btn" onclick="toggle(this)">NORECOIL</button>
+  <button class="btn" onclick="toggle(this)">HS PESCOÇO</button>
+</div>
+
+<script>
+const KEY_CORRETA = "key777";
+const TEMPO_EXPIRACAO = 24 * 60 * 60 * 1000; // 24 horas
+
+function checkKey() {
+  let input = document.getElementById("keyInput").value;
+  let agora = new Date().getTime();
+
+  let salvo = localStorage.getItem("keyTime");
+
+  if (input === KEY_CORRETA) {
+
+    if (!salvo) {
+      // primeira vez
+      localStorage.setItem("keyTime", agora);
+      liberar();
+    } else {
+      let tempoPassado = agora - salvo;
+
+      if (tempoPassado < TEMPO_EXPIRACAO) {
+        liberar();
+      } else {
+        alert("Key expirada ⏳");
+        localStorage.removeItem("keyTime");
+      }
+    }
+
+  } else {
+    alert("Key inválida ❌");
+  }
+}
+
+function liberar() {
+  document.getElementById("login").style.display = "none";
+  document.getElementById("menu").style.display = "block";
+  alert("Acesso liberado 🔓");
+}
+
+// botões
+function toggle(btn) {
+  btn.classList.toggle("active");
+
+  if (btn.classList.contains("active")) {
+    alert("Aplicado ✅");
+  } else {
+    alert("Desativado ❌");
+  }
+}
+
+// neve
+function createSnow() {
+  const snow = document.createElement("div");
+  snow.classList.add("snowflake");
+  snow.innerHTML = "•";
+
+  snow.style.left = Math.random() * window.innerWidth + "px";
+  snow.style.animationDuration = (Math.random() * 3 + 2) + "s";
+
+  document.body.appendChild(snow);
+
+  setTimeout(() => snow.remove(), 5000);
+}
+
+setInterval(createSnow, 100);
+</script>
+
+</body>
+</html>
